@@ -46,29 +46,30 @@ const Navbar = () => {
         </ul>
         
         <div className="hidden md:flex items-center gap-4">
-          {/* Language Toggle */}
+          {/* Language Toggle - Flag Button */}
           <button
             onClick={toggleLanguage}
-            className="relative inline-flex h-8 w-20 items-center rounded-full bg-white-soft border border-border-custom transition-all duration-300 hover:border-blue"
+            className="flex items-center justify-center p-2 rounded-full bg-white-soft border border-border-custom transition-all duration-200 hover:border-blue hover:bg-white hover:-translate-y-[1px] hover:shadow-sm"
             aria-label="Switch language"
             title={language === 'en' ? 'Beralih ke Bahasa Indonesia' : 'Switch to English'}
-            role="switch"
-            aria-checked={language === 'en'}
           >
-            <span 
-              className={`absolute left-1.5 text-[10px] font-semibold font-mono transition-all duration-300 ${language === 'en' ? 'text-blue' : 'text-ink-faint'}`}
-            >
-              ID
-            </span>
-            <span 
-              className={`absolute right-1.5 text-[10px] font-semibold font-mono transition-all duration-300 ${language === 'en' ? 'text-ink-faint' : 'text-blue'}`}
-            >
-              EN
-            </span>
-            <span
-              className={`inline-block h-5 w-5 transform rounded-full bg-blue shadow-sm transition-transform duration-300 ease-in-out ${language === 'en' ? 'translate-x-9' : 'translate-x-0'}`}
-              aria-hidden="true"
-            />
+            {language === 'en' ? (
+              // Indonesian Flag
+              <svg width="28" height="21" viewBox="0 0 28 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="28" height="21" rx="3" fill="#F5F5F5"/>
+                <rect width="28" height="10.5" rx="3" fill="#DC1F26"/>
+                <rect y="10.5" width="28" height="10.5" fill="white"/>
+              </svg>
+            ) : (
+              // UK Flag
+              <svg width="28" height="21" viewBox="0 0 28 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="28" height="21" rx="3" fill="#012169"/>
+                <path d="M0 0L28 21M28 0L0 21" stroke="white" strokeWidth="3.5"/>
+                <path d="M0 0L28 21M28 0L0 21" stroke="#C8102E" strokeWidth="2"/>
+                <path d="M14 0V21M0 10.5H28" stroke="white" strokeWidth="6"/>
+                <path d="M14 0V21M0 10.5H28" stroke="#C8102E" strokeWidth="3.5"/>
+              </svg>
+            )}
           </button>
           
           <a 
@@ -106,24 +107,29 @@ const Navbar = () => {
             toggleLanguage();
             setIsOpen(false);
           }}
-          className="flex items-center justify-between w-full px-2 py-2 text-[14px] font-medium text-ink-soft"
+          className="flex items-center justify-center gap-4 py-2 px-4 rounded-full bg-white-soft border border-border-custom transition-all duration-200 hover:border-blue hover:bg-white"
         >
-          <span className={`flex items-center gap-2 ${language === 'en' ? 'text-blue' : 'text-ink-faint'}`}>
-            <span className="text-[10px] font-mono font-semibold">ID</span>
-            <span>Bahasa Indonesia</span>
-          </span>
-          <span className={`flex items-center gap-2 ${language === 'en' ? 'text-ink-faint' : 'text-blue'}`}>
-            <span>English</span>
-            <span className="text-[10px] font-mono font-semibold">EN</span>
-          </span>
-          <span
-            className={`relative inline-flex h-6 w-11 items-center rounded-full bg-white-soft border border-border-custom transition-all duration-300 ${language === 'en' ? 'bg-blue border-blue' : ''}`}
-            aria-hidden="true"
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-blue shadow-sm transition-transform duration-300 ease-in-out ${language === 'en' ? 'translate-x-6' : 'translate-x-1'}`}
-            />
-          </span>
+          {language === 'en' ? (
+            <>
+              <svg width="28" height="21" viewBox="0 0 28 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="28" height="21" rx="3" fill="#F5F5F5"/>
+                <rect width="28" height="10.5" rx="3" fill="#DC1F26"/>
+                <rect y="10.5" width="28" height="10.5" fill="white"/>
+              </svg>
+              <span className="text-[14px] font-medium text-ink">Bahasa Indonesia</span>
+            </>
+          ) : (
+            <>
+              <svg width="28" height="21" viewBox="0 0 28 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="28" height="21" rx="3" fill="#012169"/>
+                <path d="M0 0L28 21M28 0L0 21" stroke="white" strokeWidth="3.5"/>
+                <path d="M0 0L28 21M28 0L0 21" stroke="#C8102E" strokeWidth="2"/>
+                <path d="M14 0V21M0 10.5H28" stroke="white" strokeWidth="6"/>
+                <path d="M14 0V21M0 10.5H28" stroke="#C8102E" strokeWidth="3.5"/>
+              </svg>
+              <span className="text-[14px] font-medium text-ink">English</span>
+            </>
+          )}
         </button>
       </div>
     </header>
