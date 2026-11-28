@@ -31,7 +31,7 @@ const Hero = () => {
               {t({ id: 'Lihat Proyek', en: 'View Projects' })} →
             </a>
             <a 
-              href="https://drive.google.com/file/d/1CPxnHxpTfvju57w369eGJA_v-x97r2B7/view?usp=sharing" 
+              href="https://drive.google.com/file/d/1jCS6BB8QuGm4UKpnJ_mhY1Uq4j_3GiyU/view?usp=sharing" 
               target="_blank"
               rel="noopener noreferrer"
               className="group py-[13px] px-6 rounded-[10px] font-semibold text-[14.5px] inline-flex items-center gap-2 transition-all duration-200 border-[1.5px] border-border-custom text-ink bg-white hover:border-yellow-deep hover:text-blue-deep hover:bg-yellow-soft hover:-translate-y-0.5 hover:shadow-[0_10px_20px_-10px_rgba(138,15,35,0.35)] relative overflow-hidden"
@@ -108,123 +108,309 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Right Column - Space Illustration */}
+        {/* Right Column - AI Neural Network Visualization */}
         <div className="hidden lg:flex items-center justify-center relative h-[600px] w-full">
-          {/* Space Background with Stars */}
-          <div className="absolute inset-0">
-            {/* Stars - Small white dots (spread more) */}
-            <div className="absolute top-[8%] left-[10%] w-1 h-1 rounded-full bg-white animate-twinkle"></div>
-            <div className="absolute top-[18%] right-[15%] w-1 h-1 rounded-full bg-white animate-twinkle animation-delay-1000"></div>
-            <div className="absolute top-[40%] left-[5%] w-1 h-1 rounded-full bg-white animate-twinkle animation-delay-2000"></div>
-            <div className="absolute bottom-[35%] right-[8%] w-1 h-1 rounded-full bg-white animate-twinkle animation-delay-3000"></div>
-            <div className="absolute top-[70%] left-[20%] w-1 h-1 rounded-full bg-white animate-twinkle animation-delay-1000"></div>
-            <div className="absolute bottom-[12%] right-[35%] w-1 h-1 rounded-full bg-white animate-twinkle animation-delay-2000"></div>
-            <div className="absolute top-[32%] right-[45%] w-1 h-1 rounded-full bg-white animate-twinkle animation-delay-500"></div>
-            <div className="absolute bottom-[45%] left-[35%] w-1 h-1 rounded-full bg-white animate-twinkle animation-delay-1500"></div>
-            
-            {/* Stars - Medium (colored, more visible) */}
-            <div className="absolute top-[12%] right-[5%] w-2 h-2 rounded-full bg-cyan-300 shadow-lg shadow-cyan-300/50 animate-twinkle animation-delay-500"></div>
-            <div className="absolute top-[58%] right-[25%] w-2 h-2 rounded-full bg-purple-300 shadow-lg shadow-purple-300/50 animate-twinkle animation-delay-1500"></div>
-            <div className="absolute bottom-[20%] left-[15%] w-2 h-2 rounded-full bg-pink-300 shadow-lg shadow-pink-300/50 animate-twinkle animation-delay-2500"></div>
-            
-            {/* Sparkle stars (cross shape) - BIGGER */}
-            <div className="absolute top-[22%] left-[25%]">
-              <div className="relative w-4 h-4">
-                <div className="absolute inset-0 w-full h-0.5 bg-white rounded-full top-1/2 -translate-y-1/2 shadow-lg shadow-white/50"></div>
-                <div className="absolute inset-0 w-0.5 h-full bg-white rounded-full left-1/2 -translate-x-1/2 shadow-lg shadow-white/50"></div>
-                <div className="absolute inset-0 bg-white rounded-full blur-md opacity-70 animate-pulse-slow"></div>
-              </div>
-            </div>
-            
-            <div className="absolute bottom-[38%] right-[38%]">
-              <div className="relative w-3.5 h-3.5">
-                <div className="absolute inset-0 w-full h-0.5 bg-cyan-200 rounded-full top-1/2 -translate-y-1/2 shadow-lg shadow-cyan-200/50"></div>
-                <div className="absolute inset-0 w-0.5 h-full bg-cyan-200 rounded-full left-1/2 -translate-x-1/2 shadow-lg shadow-cyan-200/50"></div>
-                <div className="absolute inset-0 bg-cyan-200 rounded-full blur-md opacity-70 animate-pulse-slow animation-delay-2000"></div>
-              </div>
-            </div>
-          </div>
+          {/* Subtle gradient orbs */}
+          <div className="absolute top-[8%] right-[12%] w-72 h-72 rounded-full bg-gradient-to-br from-blue-500/10 via-purple-500/5 to-transparent blur-3xl animate-pulse-slow"></div>
+          <div className="absolute bottom-[10%] left-[8%] w-64 h-64 rounded-full bg-gradient-to-tl from-cyan-500/8 via-blue-500/5 to-transparent blur-3xl animate-pulse-slow animation-delay-2000"></div>
+          <div className="absolute top-[40%] right-[5%] w-48 h-48 rounded-full bg-gradient-to-br from-purple-500/6 via-pink-500/3 to-transparent blur-2xl animate-pulse-slow animation-delay-4000"></div>
 
-          {/* Large Purple Planet (top-left, more space) */}
-          <div className="absolute top-[5%] left-[5%] w-40 h-40 animate-float-slow">
-            <div className="relative w-full h-full rounded-full bg-gradient-to-br from-purple-400 via-purple-600 to-indigo-700 shadow-2xl shadow-purple-500/40">
-              {/* Craters */}
-              <div className="absolute top-[20%] left-[25%] w-7 h-7 rounded-full bg-purple-800/40"></div>
-              <div className="absolute bottom-[30%] right-[28%] w-9 h-9 rounded-full bg-purple-900/30"></div>
-              <div className="absolute top-[45%] left-[15%] w-5 h-5 rounded-full bg-indigo-900/50"></div>
-              {/* Strong glow */}
-              <div className="absolute -inset-4 rounded-full bg-purple-400/30 blur-2xl"></div>
-              <div className="absolute top-[10%] right-[15%] w-16 h-16 rounded-full bg-purple-200/30 blur-xl"></div>
-            </div>
-          </div>
-          
-          {/* Earth-like Blue Planet (bottom-right, spread out) */}
-          <div className="absolute bottom-[8%] right-[5%] w-28 h-28 animate-float-slow animation-delay-2000">
-            <div className="relative w-full h-full rounded-full bg-gradient-to-br from-cyan-300 via-blue-500 to-blue-700 shadow-2xl shadow-cyan-400/40">
-              {/* Continents */}
-              <div className="absolute top-[15%] right-[20%] w-9 h-7 rounded-full bg-emerald-400/50 blur-[1px]"></div>
-              <div className="absolute bottom-[25%] left-[18%] w-11 h-8 rounded-full bg-emerald-500/40 blur-[1px]"></div>
-              <div className="absolute top-[40%] left-[25%] w-7 h-6 rounded-full bg-white/25 blur-sm"></div>
-              {/* Strong atmosphere glow */}
-              <div className="absolute -inset-3 rounded-full bg-cyan-300/40 blur-xl"></div>
-            </div>
-          </div>
-          
-          {/* Saturn-like Planet with Ring (middle-right) */}
-          <div className="absolute top-[35%] right-[18%] animate-float-slow animation-delay-3000">
-            <div className="relative w-24 h-24">
-              {/* Planet body */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-pink-300 via-pink-400 to-purple-500 shadow-xl shadow-pink-400/30">
-                {/* Bands */}
-                <div className="absolute top-[35%] left-0 right-0 h-1.5 bg-pink-500/40"></div>
-                <div className="absolute top-[55%] left-0 right-0 h-1.5 bg-purple-600/40"></div>
-              </div>
-              {/* Ring - BIGGER & MORE VISIBLE */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-12">
-                <div className="absolute inset-0 rounded-full border-[4px] border-pink-200/70 rotate-[-18deg] shadow-lg shadow-pink-200/30"></div>
-                <div className="absolute inset-2 rounded-full border-[3px] border-pink-300/50 rotate-[-18deg]"></div>
-              </div>
-              {/* Glow */}
-              <div className="absolute -inset-2 rounded-full bg-pink-300/30 blur-lg"></div>
-            </div>
-          </div>
+          {/* Neural Network Nodes & Connections */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 600" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#A6182E" stopOpacity="0.9"/>
+                <stop offset="100%" stopColor="#8A0F23" stopOpacity="0.7"/>
+              </linearGradient>
+              <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#A6182E" stopOpacity="0.3"/>
+                <stop offset="50%" stopColor="#A6182E" stopOpacity="0.15"/>
+                <stop offset="100%" stopColor="#A6182E" stopOpacity="0.05"/>
+              </linearGradient>
+              <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#A6182E" stopOpacity="0.4"/>
+                <stop offset="100%" stopColor="#A6182E" stopOpacity="0"/>
+              </linearGradient>
+              <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="8" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
 
-          {/* Small Moon (left-center) */}
-          <div className="absolute top-[55%] left-[18%] w-12 h-12 rounded-full bg-gradient-to-br from-slate-300 to-slate-500 shadow-xl animate-float-slow animation-delay-1000">
-            <div className="absolute top-[25%] left-[30%] w-2.5 h-2.5 rounded-full bg-slate-600/50"></div>
-            <div className="absolute bottom-[30%] right-[25%] w-2 h-2 rounded-full bg-slate-700/40"></div>
-            <div className="absolute -inset-1 rounded-full bg-slate-400/20 blur-md"></div>
-          </div>
+            {/* Background subtle grid pattern */}
+            <g opacity="0.03">
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A6182E" strokeWidth="0.5"/>
+              </pattern>
+              <rect width="500" height="600" fill="url(#grid)"/>
+            </g>
 
-          {/* UFO with Beam! */}
-          <div className="absolute bottom-[35%] left-[42%] animate-float-slow animation-delay-1500">
-            {/* UFO Body */}
-            <div className="relative w-16 h-8">
-              {/* Top dome */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-4 rounded-t-full bg-gradient-to-b from-cyan-300/80 to-cyan-400/60 backdrop-blur-sm shadow-lg shadow-cyan-400/50"></div>
-              {/* Bottom disc */}
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-3 rounded-full bg-gradient-to-b from-cyan-400/70 to-cyan-500/50 backdrop-blur-sm shadow-xl shadow-cyan-400/60"></div>
-              {/* Lights on disc */}
-              <div className="absolute bottom-1 left-[20%] w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-lg shadow-yellow-300/70 animate-pulse-slow"></div>
-              <div className="absolute bottom-1 left-[45%] w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-lg shadow-yellow-300/70 animate-pulse-slow animation-delay-500"></div>
-              <div className="absolute bottom-1 right-[20%] w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-lg shadow-yellow-300/70 animate-pulse-slow animation-delay-1000"></div>
-              
-              {/* Light Beam - VISIBLE! */}
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-20 h-32 bg-gradient-to-b from-cyan-300/40 via-cyan-200/20 to-transparent blur-sm pointer-events-none"></div>
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-16 h-28 bg-gradient-to-b from-cyan-400/50 via-cyan-300/25 to-transparent pointer-events-none"></div>
-            </div>
-          </div>
+            {/* Layer 1 - Input nodes (left) */}
+            <g className="layer-nodes" filter="url(#nodeGlow)">
+              <circle cx="80" cy="120" r="10" fill="url(#nodeGradient)" opacity="0.7">
+                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="0s"/>
+                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="0s"/>
+              </circle>
+              <circle cx="80" cy="220" r="10" fill="url(#nodeGradient)" opacity="0.7">
+                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+              </circle>
+              <circle cx="80" cy="320" r="10" fill="url(#nodeGradient)" opacity="0.7">
+                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="1s"/>
+                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="1s"/>
+              </circle>
+              <circle cx="80" cy="420" r="10" fill="url(#nodeGradient)" opacity="0.7">
+                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="1.5s"/>
+                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="1.5s"/>
+              </circle>
+              <circle cx="80" cy="500" r="10" fill="url(#nodeGradient)" opacity="0.7">
+                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="2s"/>
+                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="2s"/>
+              </circle>
+            </g>
 
-          {/* Shooting Star */}
-          <div className="absolute top-[25%] right-[50%] animate-shooting-star">
-            <div className="relative w-2 h-2 rounded-full bg-white shadow-lg shadow-white/70">
-              <div className="absolute inset-0 w-20 h-[2px] bg-gradient-to-l from-white via-cyan-200 to-transparent -translate-x-full top-1/2 -translate-y-1/2"></div>
-            </div>
-          </div>
+            {/* Layer 2 - Hidden nodes (middle-left) */}
+            <g className="layer-nodes" filter="url(#nodeGlow)">
+              <circle cx="180" cy="170" r="12" fill="url(#nodeGradient)" opacity="0.8">
+                <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
+                <animate attributeName="r" values="12;14;12" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
+              </circle>
+              <circle cx="180" cy="270" r="12" fill="url(#nodeGradient)" opacity="0.8">
+                <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.5s" repeatCount="indefinite" begin="0.8s"/>
+                <animate attributeName="r" values="12;14;12" dur="2.5s" repeatCount="indefinite" begin="0.8s"/>
+              </circle>
+              <circle cx="180" cy="370" r="12" fill="url(#nodeGradient)" opacity="0.8">
+                <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.5s" repeatCount="indefinite" begin="1.3s"/>
+                <animate attributeName="r" values="12;14;12" dur="2.5s" repeatCount="indefinite" begin="1.3s"/>
+              </circle>
+              <circle cx="180" cy="450" r="12" fill="url(#nodeGradient)" opacity="0.8">
+                <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.5s" repeatCount="indefinite" begin="1.8s"/>
+                <animate attributeName="r" values="12;14;12" dur="2.5s" repeatCount="indefinite" begin="1.8s"/>
+              </circle>
+            </g>
 
-          {/* Nebula Background (more visible) */}
-          <div className="absolute top-[5%] right-[10%] w-64 h-64 rounded-full bg-gradient-to-br from-purple-500/15 via-pink-500/15 to-transparent blur-3xl"></div>
-          <div className="absolute bottom-[10%] left-[10%] w-72 h-72 rounded-full bg-gradient-to-tl from-cyan-500/15 via-blue-500/15 to-transparent blur-3xl"></div>
+            {/* Layer 3 - Hidden nodes (middle-right) */}
+            <g className="layer-nodes" filter="url(#nodeGlow)">
+              <circle cx="300" cy="140" r="11" fill="url(#nodeGradient)" opacity="0.75">
+                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="0.6s"/>
+                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="0.6s"/>
+              </circle>
+              <circle cx="300" cy="240" r="11" fill="url(#nodeGradient)" opacity="0.75">
+                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="1.1s"/>
+                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="1.1s"/>
+              </circle>
+              <circle cx="300" cy="340" r="11" fill="url(#nodeGradient)" opacity="0.75">
+                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="1.6s"/>
+                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="1.6s"/>
+              </circle>
+              <circle cx="300" cy="440" r="11" fill="url(#nodeGradient)" opacity="0.75">
+                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="2.1s"/>
+                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="2.1s"/>
+              </circle>
+              <circle cx="300" cy="520" r="11" fill="url(#nodeGradient)" opacity="0.75">
+                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="2.6s"/>
+                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="2.6s"/>
+              </circle>
+            </g>
+
+            {/* Layer 4 - Output nodes (right) */}
+            <g className="layer-nodes" filter="url(#nodeGlow)">
+              <circle cx="420" cy="200" r="10" fill="url(#nodeGradient)" opacity="0.7">
+                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="0.9s"/>
+                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="0.9s"/>
+              </circle>
+              <circle cx="420" cy="300" r="10" fill="url(#nodeGradient)" opacity="0.7">
+                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="1.4s"/>
+                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="1.4s"/>
+              </circle>
+              <circle cx="420" cy="400" r="10" fill="url(#nodeGradient)" opacity="0.7">
+                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="1.9s"/>
+                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="1.9s"/>
+              </circle>
+              <circle cx="420" cy="480" r="10" fill="url(#nodeGradient)" opacity="0.7">
+                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="2.4s"/>
+                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="2.4s"/>
+              </circle>
+            </g>
+
+            {/* Connections - Layer 1 to 2 */}
+            <g stroke="url(#lineGradient)" strokeWidth="0.8" opacity="0.4" filter="url(#softGlow)">
+              <line x1="90" y1="120" x2="170" y2="170">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="0s"/>
+              </line>
+              <line x1="90" y1="120" x2="170" y2="270">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="0.2s"/>
+              </line>
+              <line x1="90" y1="220" x2="170" y2="170">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="0.4s"/>
+              </line>
+              <line x1="90" y1="220" x2="170" y2="270">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+              </line>
+              <line x1="90" y1="220" x2="170" y2="370">
+                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.4s" repeatCount="indefinite" begin="0.8s"/>
+              </line>
+              <line x1="90" y1="320" x2="170" y2="270">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="1s"/>
+              </line>
+              <line x1="90" y1="320" x2="170" y2="370">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="1.2s"/>
+              </line>
+              <line x1="90" y1="320" x2="170" y2="450">
+                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.4s" repeatCount="indefinite" begin="1.4s"/>
+              </line>
+              <line x1="90" y1="420" x2="170" y2="370">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="1.6s"/>
+              </line>
+              <line x1="90" y1="420" x2="170" y2="450">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="1.8s"/>
+              </line>
+              <line x1="90" y1="500" x2="170" y2="450">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="2s"/>
+              </line>
+            </g>
+
+            {/* Connections - Layer 2 to 3 */}
+            <g stroke="url(#lineGradient)" strokeWidth="0.8" opacity="0.4" filter="url(#softGlow)">
+              <line x1="192" y1="170" x2="288" y2="140">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="1.8s" repeatCount="indefinite" begin="0.3s"/>
+              </line>
+              <line x1="192" y1="170" x2="288" y2="240">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+              </line>
+              <line x1="192" y1="270" x2="288" y2="140">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite" begin="0.7s"/>
+              </line>
+              <line x1="192" y1="270" x2="288" y2="240">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="1.8s" repeatCount="indefinite" begin="0.9s"/>
+              </line>
+              <line x1="192" y1="270" x2="288" y2="340">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite" begin="1.1s"/>
+              </line>
+              <line x1="192" y1="370" x2="288" y2="240">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite" begin="1.3s"/>
+              </line>
+              <line x1="192" y1="370" x2="288" y2="340">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="1.8s" repeatCount="indefinite" begin="1.5s"/>
+              </line>
+              <line x1="192" y1="370" x2="288" y2="440">
+                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.2s" repeatCount="indefinite" begin="1.7s"/>
+              </line>
+              <line x1="192" y1="450" x2="288" y2="340">
+                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.2s" repeatCount="indefinite" begin="1.9s"/>
+              </line>
+              <line x1="192" y1="450" x2="288" y2="440">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="1.8s" repeatCount="indefinite" begin="2.1s"/>
+              </line>
+              <line x1="192" y1="450" x2="288" y2="520">
+                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.2s" repeatCount="indefinite" begin="2.3s"/>
+              </line>
+            </g>
+
+            {/* Connections - Layer 3 to 4 */}
+            <g stroke="url(#lineGradient)" strokeWidth="0.8" opacity="0.4" filter="url(#softGlow)">
+              <line x1="311" y1="140" x2="410" y2="200">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+              </line>
+              <line x1="311" y1="240" x2="410" y2="200">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="0.8s"/>
+              </line>
+              <line x1="311" y1="240" x2="410" y2="300">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="1s"/>
+              </line>
+              <line x1="311" y1="340" x2="410" y2="200">
+                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.4s" repeatCount="indefinite" begin="1.2s"/>
+              </line>
+              <line x1="311" y1="340" x2="410" y2="300">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="1.4s"/>
+              </line>
+              <line x1="311" y1="340" x2="410" y2="400">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="1.6s"/>
+              </line>
+              <line x1="311" y1="440" x2="410" y2="300">
+                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.4s" repeatCount="indefinite" begin="1.8s"/>
+              </line>
+              <line x1="311" y1="440" x2="410" y2="400">
+                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="2s"/>
+              </line>
+              <line x1="311" y1="440" x2="410" y2="480">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="2.2s"/>
+              </line>
+              <line x1="311" y1="520" x2="410" y2="480">
+                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="2.4s"/>
+              </line>
+            </g>
+
+            {/* Floating data particles */}
+            <g fill="#A6182E" opacity="0.5">
+              <circle cx="120" cy="80" r="2">
+                <animate attributeName="cy" values="80;60;80" dur="4s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="200" cy="60" r="1.5">
+                <animate attributeName="cy" values="60;40;60" dur="3.5s" repeatCount="indefinite" begin="1s"/>
+                <animate attributeName="opacity" values="0;0.5;0" dur="3.5s" repeatCount="indefinite" begin="1s"/>
+              </circle>
+              <circle cx="280" cy="80" r="2">
+                <animate attributeName="cy" values="80;60;80" dur="4.2s" repeatCount="indefinite" begin="0.5s"/>
+                <animate attributeName="opacity" values="0;0.6;0" dur="4.2s" repeatCount="indefinite" begin="0.5s"/>
+              </circle>
+              <circle cx="360" cy="100" r="1.5">
+                <animate attributeName="cy" values="100;80;100" dur="3.8s" repeatCount="indefinite" begin="1.5s"/>
+                <animate attributeName="opacity" values="0;0.5;0" dur="3.8s" repeatCount="indefinite" begin="1.5s"/>
+              </circle>
+              <circle cx="150" cy="520" r="2">
+                <animate attributeName="cy" values="520;540;520" dur="4s" repeatCount="indefinite" begin="2s"/>
+                <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite" begin="2s"/>
+              </circle>
+              <circle cx="250" cy="560" r="1.5">
+                <animate attributeName="cy" values="560;580;560" dur="3.5s" repeatCount="indefinite" begin="2.5s"/>
+                <animate attributeName="opacity" values="0;0.5;0" dur="3.5s" repeatCount="indefinite" begin="2.5s"/>
+              </circle>
+              <circle cx="350" cy="540" r="2">
+                <animate attributeName="cy" values="540;560;540" dur="4.2s" repeatCount="indefinite" begin="1.8s"/>
+                <animate attributeName="opacity" values="0;0.6;0" dur="4.2s" repeatCount="indefinite" begin="1.8s"/>
+              </circle>
+              <circle cx="430" cy="520" r="1.5">
+                <animate attributeName="cy" values="520;500;520" dur="3.8s" repeatCount="indefinite" begin="0.8s"/>
+                <animate attributeName="opacity" values="0;0.5;0" dur="3.8s" repeatCount="indefinite" begin="0.8s"/>
+              </circle>
+            </g>
+
+            {/* Central accent - larger glowing node */}
+            <circle cx="250" cy="300" r="20" fill="url(#glowGradient)" filter="url(#softGlow)" opacity="0.3">
+              <animate attributeName="r" values="18;24;18" dur="4s" repeatCount="indefinite" begin="0s"/>
+              <animate attributeName="opacity" values="0.15;0.35;0.15" dur="4s" repeatCount="indefinite" begin="0s"/>
+            </circle>
+            <circle cx="250" cy="300" r="12" fill="url(#nodeGradient)" filter="url(#nodeGlow)" opacity="0.9">
+              <animate attributeName="r" values="10;14;10" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+              <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+            </circle>
+          </svg>
+
+          {/* Subtle geometric accents */}
+          <div className="absolute top-[15%] left-[8%] w-24 h-24 border border-blue/10 rounded-lg rotate-[15deg] animate-float-slow"></div>
+          <div className="absolute top-[20%] right-[8%] w-16 h-16 border border-blue/10 rounded-full rotate-[-10deg] animate-float-slow animation-delay-1000"></div>
+          <div className="absolute bottom-[18%] left-[5%] w-20 h-20 border border-blue/10 rounded-[50%] rotate-[25deg] animate-float-slow animation-delay-2000"></div>
+          <div className="absolute bottom-[12%] right-[12%] w-12 h-12 border border-blue/10 rounded-lg rotate-[-20deg] animate-float-slow animation-delay-3000"></div>
+
+          {/* Thin connecting lines between geometric shapes */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 600" preserveAspectRatio="none">
+            <line x1="60" y1="120" x2="120" y2="60" stroke="#A6182E" strokeWidth="0.5" strokeDasharray="8,4" opacity="0.15" />
+            <line x1="440" y1="140" x2="480" y2="80" stroke="#A6182E" strokeWidth="0.5" strokeDasharray="8,4" opacity="0.15" />
+            <line x1="50" y1="520" x2="110" y2="560" stroke="#A6182E" strokeWidth="0.5" strokeDasharray="8,4" opacity="0.15" />
+            <line x1="420" y1="540" x2="480" y2="580" stroke="#A6182E" strokeWidth="0.5" strokeDasharray="8,4" opacity="0.15" />
+          </svg>
         </div>
       </div>
       </div>
