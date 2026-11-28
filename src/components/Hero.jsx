@@ -111,9 +111,8 @@ const Hero = () => {
         {/* Right Column - AI Neural Network Visualization */}
         <div className="hidden lg:flex items-center justify-center relative h-[600px] w-full">
           {/* Subtle gradient orbs */}
-          <div className="absolute top-[8%] right-[12%] w-72 h-72 rounded-full bg-gradient-to-br from-blue-500/10 via-purple-500/5 to-transparent blur-3xl animate-pulse-slow"></div>
-          <div className="absolute bottom-[10%] left-[8%] w-64 h-64 rounded-full bg-gradient-to-tl from-cyan-500/8 via-blue-500/5 to-transparent blur-3xl animate-pulse-slow animation-delay-2000"></div>
-          <div className="absolute top-[40%] right-[5%] w-48 h-48 rounded-full bg-gradient-to-br from-purple-500/6 via-pink-500/3 to-transparent blur-2xl animate-pulse-slow animation-delay-4000"></div>
+          <div className="absolute top-[8%] right-[12%] w-72 h-72 rounded-full bg-gradient-to-br from-blue-500/5 via-purple-500/3 to-transparent blur-3xl animate-pulse-slow"></div>
+          <div className="absolute bottom-[10%] left-[8%] w-64 h-64 rounded-full bg-gradient-to-tl from-cyan-500/4 via-blue-500/3 to-transparent blur-3xl animate-pulse-slow animation-delay-2000"></div>
 
           {/* Neural Network Nodes & Connections */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 600" preserveAspectRatio="none">
@@ -147,13 +146,7 @@ const Hero = () => {
               </filter>
             </defs>
 
-            {/* Background subtle grid pattern */}
-            <g opacity="0.03">
-              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A6182E" strokeWidth="0.5"/>
-              </pattern>
-              <rect width="500" height="600" fill="url(#grid)"/>
-            </g>
+            
 
             {/* Layer 1 - Input nodes (left) */}
             <g className="layer-nodes" filter="url(#nodeGlow)">
@@ -351,42 +344,6 @@ const Hero = () => {
               </line>
             </g>
 
-            {/* Floating data particles */}
-            <g fill="#A6182E" opacity="0.5">
-              <circle cx="120" cy="80" r="2">
-                <animate attributeName="cy" values="80;60;80" dur="4s" repeatCount="indefinite"/>
-                <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite"/>
-              </circle>
-              <circle cx="200" cy="60" r="1.5">
-                <animate attributeName="cy" values="60;40;60" dur="3.5s" repeatCount="indefinite" begin="1s"/>
-                <animate attributeName="opacity" values="0;0.5;0" dur="3.5s" repeatCount="indefinite" begin="1s"/>
-              </circle>
-              <circle cx="280" cy="80" r="2">
-                <animate attributeName="cy" values="80;60;80" dur="4.2s" repeatCount="indefinite" begin="0.5s"/>
-                <animate attributeName="opacity" values="0;0.6;0" dur="4.2s" repeatCount="indefinite" begin="0.5s"/>
-              </circle>
-              <circle cx="360" cy="100" r="1.5">
-                <animate attributeName="cy" values="100;80;100" dur="3.8s" repeatCount="indefinite" begin="1.5s"/>
-                <animate attributeName="opacity" values="0;0.5;0" dur="3.8s" repeatCount="indefinite" begin="1.5s"/>
-              </circle>
-              <circle cx="150" cy="520" r="2">
-                <animate attributeName="cy" values="520;540;520" dur="4s" repeatCount="indefinite" begin="2s"/>
-                <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite" begin="2s"/>
-              </circle>
-              <circle cx="250" cy="560" r="1.5">
-                <animate attributeName="cy" values="560;580;560" dur="3.5s" repeatCount="indefinite" begin="2.5s"/>
-                <animate attributeName="opacity" values="0;0.5;0" dur="3.5s" repeatCount="indefinite" begin="2.5s"/>
-              </circle>
-              <circle cx="350" cy="540" r="2">
-                <animate attributeName="cy" values="540;560;540" dur="4.2s" repeatCount="indefinite" begin="1.8s"/>
-                <animate attributeName="opacity" values="0;0.6;0" dur="4.2s" repeatCount="indefinite" begin="1.8s"/>
-              </circle>
-              <circle cx="430" cy="520" r="1.5">
-                <animate attributeName="cy" values="520;500;520" dur="3.8s" repeatCount="indefinite" begin="0.8s"/>
-                <animate attributeName="opacity" values="0;0.5;0" dur="3.8s" repeatCount="indefinite" begin="0.8s"/>
-              </circle>
-            </g>
-
             {/* Central accent - larger glowing node */}
             <circle cx="250" cy="300" r="20" fill="url(#glowGradient)" filter="url(#softGlow)" opacity="0.3">
               <animate attributeName="r" values="18;24;18" dur="4s" repeatCount="indefinite" begin="0s"/>
@@ -396,20 +353,6 @@ const Hero = () => {
               <animate attributeName="r" values="10;14;10" dur="3s" repeatCount="indefinite" begin="0.5s"/>
               <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite" begin="0.5s"/>
             </circle>
-          </svg>
-
-          {/* Subtle geometric accents */}
-          <div className="absolute top-[15%] left-[8%] w-24 h-24 border border-blue/10 rounded-lg rotate-[15deg] animate-float-slow"></div>
-          <div className="absolute top-[20%] right-[8%] w-16 h-16 border border-blue/10 rounded-full rotate-[-10deg] animate-float-slow animation-delay-1000"></div>
-          <div className="absolute bottom-[18%] left-[5%] w-20 h-20 border border-blue/10 rounded-[50%] rotate-[25deg] animate-float-slow animation-delay-2000"></div>
-          <div className="absolute bottom-[12%] right-[12%] w-12 h-12 border border-blue/10 rounded-lg rotate-[-20deg] animate-float-slow animation-delay-3000"></div>
-
-          {/* Thin connecting lines between geometric shapes */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 600" preserveAspectRatio="none">
-            <line x1="60" y1="120" x2="120" y2="60" stroke="#A6182E" strokeWidth="0.5" strokeDasharray="8,4" opacity="0.15" />
-            <line x1="440" y1="140" x2="480" y2="80" stroke="#A6182E" strokeWidth="0.5" strokeDasharray="8,4" opacity="0.15" />
-            <line x1="50" y1="520" x2="110" y2="560" stroke="#A6182E" strokeWidth="0.5" strokeDasharray="8,4" opacity="0.15" />
-            <line x1="420" y1="540" x2="480" y2="580" stroke="#A6182E" strokeWidth="0.5" strokeDasharray="8,4" opacity="0.15" />
           </svg>
         </div>
       </div>
