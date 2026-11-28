@@ -46,30 +46,40 @@ const Navbar = () => {
         </ul>
         
         <div className="hidden md:flex items-center gap-4">
-          {/* Language Toggle - Flag Button */}
+          {/* Language Toggle - Slider with both flags */}
           <button
             onClick={toggleLanguage}
-            className="flex items-center justify-center p-2 rounded-full bg-white-soft border border-border-custom transition-all duration-200 hover:border-blue hover:bg-white hover:-translate-y-[1px] hover:shadow-sm"
+            className="relative inline-flex h-9 w-40 items-center rounded-full bg-white-soft border border-border-custom transition-all duration-300 hover:border-blue"
             aria-label="Switch language"
             title={language === 'en' ? 'Beralih ke Bahasa Indonesia' : 'Switch to English'}
+            role="switch"
+            aria-checked={language === 'en'}
           >
-            {language === 'en' ? (
-              // Indonesian Flag
-              <svg width="28" height="21" viewBox="0 0 28 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="28" height="21" rx="3" fill="#F5F5F5"/>
-                <rect width="28" height="10.5" rx="3" fill="#DC1F26"/>
-                <rect y="10.5" width="28" height="10.5" fill="white"/>
+            {/* Left flag - Indonesian (active when language === 'id')} */}
+            <span className={`absolute left-2 flex items-center justify-center w-5 h-5 transition-all duration-300 ${language === 'id' ? 'opacity-100 scale-100' : 'opacity-50 scale-90'}`}>
+              <svg width="18" height="13.5" viewBox="0 0 18 13.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="18" height="13.5" rx="1.5" fill="#F5F5F5"/>
+                <rect width="18" height="6.75" rx="1.5" fill="#DC1F26"/>
+                <rect y="6.75" width="18" height="6.75" fill="white"/>
               </svg>
-            ) : (
-              // UK Flag
-              <svg width="28" height="21" viewBox="0 0 28 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="28" height="21" rx="3" fill="#012169"/>
-                <path d="M0 0L28 21M28 0L0 21" stroke="white" strokeWidth="3.5"/>
-                <path d="M0 0L28 21M28 0L0 21" stroke="#C8102E" strokeWidth="2"/>
-                <path d="M14 0V21M0 10.5H28" stroke="white" strokeWidth="6"/>
-                <path d="M14 0V21M0 10.5H28" stroke="#C8102E" strokeWidth="3.5"/>
+            </span>
+            
+            {/* Right flag - English (active when language === 'en')} */}
+            <span className={`absolute right-2 flex items-center justify-center w-5 h-5 transition-all duration-300 ${language === 'en' ? 'opacity-100 scale-100' : 'opacity-50 scale-90'}`}>
+              <svg width="18" height="13.5" viewBox="0 0 18 13.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="18" height="13.5" rx="1.5" fill="#012169"/>
+                <path d="M0 0L18 13.5M18 0L0 13.5" stroke="white" strokeWidth="2.2"/>
+                <path d="M0 0L18 13.5M18 0L0 13.5" stroke="#C8102E" strokeWidth="1.3"/>
+                <path d="M9 0V13.5M0 6.75H18" stroke="white" strokeWidth="3.8"/>
+                <path d="M9 0V13.5M0 6.75H18" stroke="#C8102E" strokeWidth="2.2"/>
               </svg>
-            )}
+            </span>
+            
+            {/* Slider knob */}
+            <span
+              className={`inline-block h-6 w-11 transform rounded-full bg-blue shadow-sm transition-transform duration-300 ease-in-out ${language === 'en' ? 'translate-x-26' : 'translate-x-0'}`}
+              aria-hidden="true"
+            />
           </button>
           
           <a 
@@ -101,35 +111,40 @@ const Navbar = () => {
             {item.label}
           </a>
         ))}
-        {/* Mobile Language Switcher */}
+        {/* Mobile Language Switcher - Slider with both flags */}
         <button
           onClick={() => {
             toggleLanguage();
             setIsOpen(false);
           }}
-          className="flex items-center justify-center gap-4 py-2 px-4 rounded-full bg-white-soft border border-border-custom transition-all duration-200 hover:border-blue hover:bg-white"
+          className="relative inline-flex h-9 w-40 items-center rounded-full bg-white-soft border border-border-custom transition-all duration-300 hover:border-blue"
+          aria-label="Switch language"
         >
-          {language === 'en' ? (
-            <>
-              <svg width="28" height="21" viewBox="0 0 28 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="28" height="21" rx="3" fill="#F5F5F5"/>
-                <rect width="28" height="10.5" rx="3" fill="#DC1F26"/>
-                <rect y="10.5" width="28" height="10.5" fill="white"/>
-              </svg>
-              <span className="text-[14px] font-medium text-ink">Bahasa Indonesia</span>
-            </>
-          ) : (
-            <>
-              <svg width="28" height="21" viewBox="0 0 28 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="28" height="21" rx="3" fill="#012169"/>
-                <path d="M0 0L28 21M28 0L0 21" stroke="white" strokeWidth="3.5"/>
-                <path d="M0 0L28 21M28 0L0 21" stroke="#C8102E" strokeWidth="2"/>
-                <path d="M14 0V21M0 10.5H28" stroke="white" strokeWidth="6"/>
-                <path d="M14 0V21M0 10.5H28" stroke="#C8102E" strokeWidth="3.5"/>
-              </svg>
-              <span className="text-[14px] font-medium text-ink">English</span>
-            </>
-          )}
+          {/* Left flag - Indonesian */}
+          <span className={`absolute left-2 flex items-center justify-center w-5 h-5 transition-all duration-300 ${language === 'id' ? 'opacity-100 scale-100' : 'opacity-50 scale-90'}`}>
+            <svg width="18" height="13.5" viewBox="0 0 18 13.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="18" height="13.5" rx="1.5" fill="#F5F5F5"/>
+              <rect width="18" height="6.75" rx="1.5" fill="#DC1F26"/>
+              <rect y="6.75" width="18" height="6.75" fill="white"/>
+            </svg>
+          </span>
+          
+          {/* Right flag - English */}
+          <span className={`absolute right-2 flex items-center justify-center w-5 h-5 transition-all duration-300 ${language === 'en' ? 'opacity-100 scale-100' : 'opacity-50 scale-90'}`}>
+            <svg width="18" height="13.5" viewBox="0 0 18 13.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="18" height="13.5" rx="1.5" fill="#012169"/>
+              <path d="M0 0L18 13.5M18 0L0 13.5" stroke="white" strokeWidth="2.2"/>
+              <path d="M0 0L18 13.5M18 0L0 13.5" stroke="#C8102E" strokeWidth="1.3"/>
+              <path d="M9 0V13.5M0 6.75H18" stroke="white" strokeWidth="3.8"/>
+              <path d="M9 0V13.5M0 6.75H18" stroke="#C8102E" strokeWidth="2.2"/>
+            </svg>
+          </span>
+          
+          {/* Slider knob */}
+          <span
+            className={`inline-block h-6 w-11 transform rounded-full bg-blue shadow-sm transition-transform duration-300 ease-in-out ${language === 'en' ? 'translate-x-26' : 'translate-x-0'}`}
+            aria-hidden="true"
+          />
         </button>
       </div>
     </header>
