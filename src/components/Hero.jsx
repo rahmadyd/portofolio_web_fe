@@ -108,99 +108,77 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Right Column - Terminal Code Window */}
-        <div className="hidden lg:flex items-center justify-center relative h-[600px] w-full">
+        {/* Right Column - Skill Orbit */}
+        <div className="hidden lg:flex items-center justify-center relative h-[520px] w-full select-none">
+          {/* Soft ambient glow */}
+          <div className="absolute w-[340px] h-[340px] rounded-full bg-blue/[0.05] blur-3xl pointer-events-none" />
+          <div className="absolute w-[220px] h-[220px] rounded-full bg-yellow/[0.08] blur-2xl pointer-events-none" />
 
-          {/* Soft glow behind terminal */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-[360px] h-[360px] rounded-full bg-blue/[0.06] blur-3xl" />
-          </div>
+          {/* Orbit System Container */}
+          <div className="relative w-[440px] h-[440px] flex items-center justify-center">
+            {/* Decorative static outer halo */}
+            <div className="absolute inset-[-18px] rounded-full border border-dashed border-blue/10 pointer-events-none" />
 
-          {/* Terminal Window */}
-          <div className="relative w-[440px] rounded-2xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.4)] border border-white/[0.08]">
-
-            {/* Title bar */}
-            <div className="flex items-center gap-2 px-4 py-3 bg-[#1c1f2e] border-b border-white/[0.06]">
-              <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-              <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
-              <span className="w-3 h-3 rounded-full bg-[#28c840]" />
-              <span className="ml-3 text-[12px] text-white/35 font-mono tracking-wide">rag_pipeline.py</span>
+            {/* Outer Orbit Ring (440px, radius 220px) */}
+            <div className="absolute inset-0 rounded-full border border-border-custom/80 animate-orbit-outer">
+              {[
+                { label: 'PyTorch', angle: 0, dot: 'bg-blue' },
+                { label: 'FAISS', angle: 60, dot: 'bg-yellow-deep' },
+                { label: 'ONNX', angle: 120, dot: 'bg-blue' },
+                { label: 'Groq API', angle: 180, dot: 'bg-yellow-deep' },
+                { label: 'Ollama', angle: 240, dot: 'bg-blue' },
+                { label: 'OpenCV', angle: 300, dot: 'bg-yellow-deep' },
+              ].map((skill) => (
+                <div
+                  key={skill.label}
+                  className="absolute top-1/2 left-1/2"
+                  style={{
+                    transform: `translate(-50%, -50%) rotate(${skill.angle}deg) translateY(-220px) rotate(-${skill.angle}deg)`,
+                  }}
+                >
+                  <div className="animate-orbit-outer-item">
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-border-custom shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] whitespace-nowrap">
+                      <span className={`w-1.5 h-1.5 rounded-full ${skill.dot} shrink-0`} />
+                      <span className="text-[12px] font-semibold text-ink">{skill.label}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Code body */}
-            <div className="bg-[#0f1117] px-6 py-5 font-mono text-[12.5px] leading-[1.85]">
-
-              {/* Comment */}
-              <div className="text-[#6a737d]"># Retrieval-Augmented Generation — COVID-19</div>
-
-              {/* Imports */}
-              <div className="mt-1">
-                <span className="text-[#c792ea]">from </span>
-                <span className="text-[#e1e4e8]">langchain </span>
-                <span className="text-[#c792ea]">import </span>
-                <span className="text-[#79c0ff]">RAGChain</span>
-              </div>
-              <div>
-                <span className="text-[#c792ea]">from </span>
-                <span className="text-[#e1e4e8]">faiss </span>
-                <span className="text-[#c792ea]">import </span>
-                <span className="text-[#79c0ff]">VectorStore</span>
-              </div>
-
-              {/* Query */}
-              <div className="mt-3">
-                <span className="text-[#79c0ff]">query </span>
-                <span className="text-[#e1e4e8]">= </span>
-                <span className="text-[#a5d6ff]">"Apa gejala COVID-19?"</span>
-              </div>
-              <div>
-                <span className="text-[#79c0ff]">docs  </span>
-                <span className="text-[#e1e4e8]">= store.</span>
-                <span className="text-[#ffa657]">search</span>
-                <span className="text-[#e1e4e8]">(query, k=</span>
-                <span className="text-[#f47067]">3</span>
-                <span className="text-[#e1e4e8]">)</span>
-              </div>
-              <div>
-                <span className="text-[#79c0ff]">answer</span>
-                <span className="text-[#e1e4e8]">= chain.</span>
-                <span className="text-[#ffa657]">invoke</span>
-                <span className="text-[#e1e4e8]">(docs, query)</span>
-              </div>
-
-              {/* Divider */}
-              <div className="mt-4 border-t border-white/[0.06] pt-4">
-                <div className="text-[#6a737d]"># YOLOv7 — Elderly Detection</div>
-                <div className="mt-1">
-                  <span className="text-[#79c0ff]">result</span>
-                  <span className="text-[#e1e4e8]"> = model.</span>
-                  <span className="text-[#ffa657]">detect</span>
-                  <span className="text-[#e1e4e8]">(frame)</span>
+            {/* Inner Orbit Ring (270px, radius 135px) */}
+            <div className="absolute w-[270px] h-[270px] rounded-full border border-blue/20 animate-orbit-inner">
+              {[
+                { label: 'Python', angle: 0, dot: 'bg-yellow' },
+                { label: 'LangChain', angle: 90, dot: 'bg-blue' },
+                { label: 'YOLOv7', angle: 180, dot: 'bg-yellow' },
+                { label: 'FastAPI', angle: 270, dot: 'bg-blue' },
+              ].map((skill) => (
+                <div
+                  key={skill.label}
+                  className="absolute top-1/2 left-1/2"
+                  style={{
+                    transform: `translate(-50%, -50%) rotate(${skill.angle}deg) translateY(-135px) rotate(-${skill.angle}deg)`,
+                  }}
+                >
+                  <div className="animate-orbit-inner-item">
+                    <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-blue-line shadow-[0_8px_20px_-6px_rgba(166,24,46,0.18)] whitespace-nowrap">
+                      <span className={`w-2 h-2 rounded-full ${skill.dot} shrink-0`} />
+                      <span className="text-[12.5px] font-semibold text-ink">{skill.label}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-1 text-[#6a737d]">
-                  <span className="text-[#3fb950]">✓ </span>
-                  <span>lansia  </span>
-                  <span className="text-[#f47067]">conf=0.87  </span>
-                  <span>box=[120,80,240,360]</span>
-                </div>
-                <div className="text-[#6a737d]">
-                  <span className="text-[#3fb950]">✓ </span>
-                  <span>muda    </span>
-                  <span className="text-[#f47067]">conf=0.92  </span>
-                  <span>box=[300,100,420,400]</span>
-                </div>
-              </div>
+              ))}
+            </div>
 
-              {/* Result line + cursor */}
-              <div className="mt-4 border-t border-white/[0.06] pt-3 flex items-center gap-2">
-                <span className="text-[#3fb950]">✓</span>
-                <span className="text-[#6a737d]">Retrieved in </span>
-                <span className="text-[#3fb950]">0.43s</span>
-                <span className="text-[#6a737d]"> · Inference </span>
-                <span className="text-[#3fb950]">12ms</span>
-                <span className="inline-block w-[7px] h-[14px] bg-[#79c0ff] ml-1 rounded-[1px] animate-blink" />
-              </div>
-
+            {/* Center Core */}
+            <div className="relative z-10 w-[124px] h-[124px] rounded-full bg-gradient-to-br from-blue to-blue-deep flex flex-col items-center justify-center text-white shadow-[0_16px_40px_-10px_rgba(166,24,46,0.5)] border-4 border-white">
+              <span className="font-heading text-[16px] font-bold tracking-tight leading-tight">
+                AI Engineer
+              </span>
+              <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-white/80 mt-1">
+                LLM · CV · RAG
+              </span>
             </div>
           </div>
         </div>

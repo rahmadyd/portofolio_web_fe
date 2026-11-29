@@ -191,3 +191,28 @@
 .animate-float-b { animation: float-b 7s ease-in-out infinite; animation-delay: 1s; }
 .animate-float-c { animation: float-c 8s ease-in-out infinite; animation-delay: 2s; }
 
+/* Skill Orbit animations */
+@keyframes orbit-cw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes orbit-ccw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+.animate-orbit-inner {
+  animation: orbit-cw 30s linear infinite;
+}
+.animate-orbit-inner-item {
+  animation: orbit-ccw 30s linear infinite;
+}
+
+.animate-orbit-outer {
+  animation: orbit-ccw 45s linear infinite;
+}
+.animate-orbit-outer-item {
+  animation: orbit-cw 45s linear infinite;
+}
+
