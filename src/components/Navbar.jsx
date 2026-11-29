@@ -77,7 +77,7 @@ const Navbar = () => {
             
             {/* Slider knob */}
             <span
-              className={`inline-block h-6 w-11 transform rounded-full bg-blue shadow-sm transition-transform duration-300 ease-in-out ${language === 'en' ? 'translate-x-26' : 'translate-x-0'}`}
+              className={`inline-block h-6 w-11 transform rounded-full bg-blue shadow-sm transition-transform duration-300 ease-in-out ${language === 'en' ? 'translate-x-[104px]' : 'translate-x-[2px]'}`}
               aria-hidden="true"
             />
           </button>
@@ -142,7 +142,7 @@ const Navbar = () => {
           
           {/* Slider knob */}
           <span
-            className={`inline-block h-6 w-11 transform rounded-full bg-blue shadow-sm transition-transform duration-300 ease-in-out ${language === 'en' ? 'translate-x-26' : 'translate-x-0'}`}
+            className={`inline-block h-6 w-11 transform rounded-full bg-blue shadow-sm transition-transform duration-300 ease-in-out ${language === 'en' ? 'translate-x-[104px]' : 'translate-x-[2px]'}`}
             aria-hidden="true"
           />
         </button>

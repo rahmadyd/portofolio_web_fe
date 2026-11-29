@@ -108,252 +108,106 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Right Column - AI Neural Network Visualization */}
-        <div className="hidden lg:flex items-center justify-center relative h-[600px] w-full">
-          {/* Subtle gradient orbs */}
-          <div className="absolute top-[8%] right-[12%] w-72 h-72 rounded-full bg-gradient-to-br from-blue-500/5 via-purple-500/3 to-transparent blur-3xl animate-pulse-slow"></div>
-          <div className="absolute bottom-[10%] left-[8%] w-64 h-64 rounded-full bg-gradient-to-tl from-cyan-500/4 via-blue-500/3 to-transparent blur-3xl animate-pulse-slow animation-delay-2000"></div>
+        {/* Right Column - AI / CV / LLM Floating Cards */}
+        <div className="hidden lg:flex items-center justify-center relative h-[600px] w-full select-none">
 
-          {/* Neural Network Nodes & Connections */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 600" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#A6182E" stopOpacity="0.9"/>
-                <stop offset="100%" stopColor="#8A0F23" stopOpacity="0.7"/>
-              </linearGradient>
-              <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#A6182E" stopOpacity="0.3"/>
-                <stop offset="50%" stopColor="#A6182E" stopOpacity="0.15"/>
-                <stop offset="100%" stopColor="#A6182E" stopOpacity="0.05"/>
-              </linearGradient>
-              <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#A6182E" stopOpacity="0.4"/>
-                <stop offset="100%" stopColor="#A6182E" stopOpacity="0"/>
-              </linearGradient>
-              <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-              <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="8" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
+          {/* Soft background glow */}
+          <div className="absolute top-[10%] right-[10%] w-64 h-64 rounded-full bg-blue/5 blur-3xl pointer-events-none" />
+          <div className="absolute bottom-[10%] left-[10%] w-56 h-56 rounded-full bg-yellow/5 blur-3xl pointer-events-none" />
 
-            
+          {/* ── Card 1: LLM / RAG ── */}
+          <div className="absolute top-[6%] left-[4%] w-[220px] bg-white border border-border-custom rounded-2xl shadow-custom p-4 animate-float-a">
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-8 h-8 rounded-lg bg-blue/10 flex items-center justify-center shrink-0">
+                {/* brain / LLM icon */}
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5 stroke-blue">
+                  <path d="M9.5 2a4.5 4.5 0 0 1 4.5 4.5v.5h1a3 3 0 0 1 0 6h-1v.5a4.5 4.5 0 0 1-9 0v-7A4.5 4.5 0 0 1 9.5 2z"/>
+                  <path d="M14.5 7H16a3 3 0 0 1 0 6h-1.5"/>
+                  <path d="M9 10h.01M9 14h.01"/>
+                </svg>
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold text-ink tracking-wide uppercase">LLM / RAG</p>
+                <p className="text-[10px] text-ink-faint">Language Models</p>
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              {['LangChain', 'FAISS', 'Groq API', 'Mistral 7B'].map(t => (
+                <div key={t} className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue/60 shrink-0" />
+                  <span className="text-[11.5px] text-ink-soft">{t}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-            {/* Layer 1 - Input nodes (left) */}
-            <g className="layer-nodes" filter="url(#nodeGlow)">
-              <circle cx="80" cy="120" r="10" fill="url(#nodeGradient)" opacity="0.7">
-                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="0s"/>
-                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="0s"/>
-              </circle>
-              <circle cx="80" cy="220" r="10" fill="url(#nodeGradient)" opacity="0.7">
-                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="0.5s"/>
-                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="0.5s"/>
-              </circle>
-              <circle cx="80" cy="320" r="10" fill="url(#nodeGradient)" opacity="0.7">
-                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="1s"/>
-                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="1s"/>
-              </circle>
-              <circle cx="80" cy="420" r="10" fill="url(#nodeGradient)" opacity="0.7">
-                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="1.5s"/>
-                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="1.5s"/>
-              </circle>
-              <circle cx="80" cy="500" r="10" fill="url(#nodeGradient)" opacity="0.7">
-                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="2s"/>
-                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="2s"/>
-              </circle>
-            </g>
+          {/* ── Card 2: Computer Vision ── */}
+          <div className="absolute top-[32%] right-[2%] w-[210px] bg-white border border-border-custom rounded-2xl shadow-custom p-4 animate-float-b">
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-8 h-8 rounded-lg bg-yellow/15 flex items-center justify-center shrink-0">
+                {/* eye / CV icon */}
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5 stroke-yellow-deep">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold text-ink tracking-wide uppercase">Computer Vision</p>
+                <p className="text-[10px] text-ink-faint">Object Detection</p>
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              {['YOLOv7', 'PyTorch', 'ONNX Runtime', 'OpenCV'].map(t => (
+                <div key={t} className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-yellow/80 shrink-0" />
+                  <span className="text-[11.5px] text-ink-soft">{t}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-            {/* Layer 2 - Hidden nodes (middle-left) */}
-            <g className="layer-nodes" filter="url(#nodeGlow)">
-              <circle cx="180" cy="170" r="12" fill="url(#nodeGradient)" opacity="0.8">
-                <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
-                <animate attributeName="r" values="12;14;12" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
-              </circle>
-              <circle cx="180" cy="270" r="12" fill="url(#nodeGradient)" opacity="0.8">
-                <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.5s" repeatCount="indefinite" begin="0.8s"/>
-                <animate attributeName="r" values="12;14;12" dur="2.5s" repeatCount="indefinite" begin="0.8s"/>
-              </circle>
-              <circle cx="180" cy="370" r="12" fill="url(#nodeGradient)" opacity="0.8">
-                <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.5s" repeatCount="indefinite" begin="1.3s"/>
-                <animate attributeName="r" values="12;14;12" dur="2.5s" repeatCount="indefinite" begin="1.3s"/>
-              </circle>
-              <circle cx="180" cy="450" r="12" fill="url(#nodeGradient)" opacity="0.8">
-                <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.5s" repeatCount="indefinite" begin="1.8s"/>
-                <animate attributeName="r" values="12;14;12" dur="2.5s" repeatCount="indefinite" begin="1.8s"/>
-              </circle>
-            </g>
+          {/* ── Card 3: AI Stack ── */}
+          <div className="absolute bottom-[8%] left-[8%] w-[215px] bg-white border border-border-custom rounded-2xl shadow-custom p-4 animate-float-c">
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-8 h-8 rounded-lg bg-blue/10 flex items-center justify-center shrink-0">
+                {/* layers / stack icon */}
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5 stroke-blue">
+                  <polygon points="12 2 22 8.5 12 15 2 8.5"/>
+                  <polyline points="2 15.5 12 22 22 15.5"/>
+                  <polyline points="2 12 12 18.5 22 12"/>
+                </svg>
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold text-ink tracking-wide uppercase">AI Stack</p>
+                <p className="text-[10px] text-ink-faint">Backend & Deploy</p>
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              {['FastAPI', 'Python', 'Sentence Transformers', 'Ollama'].map(t => (
+                <div key={t} className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue/60 shrink-0" />
+                  <span className="text-[11.5px] text-ink-soft">{t}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-            {/* Layer 3 - Hidden nodes (middle-right) */}
-            <g className="layer-nodes" filter="url(#nodeGlow)">
-              <circle cx="300" cy="140" r="11" fill="url(#nodeGradient)" opacity="0.75">
-                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="0.6s"/>
-                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="0.6s"/>
-              </circle>
-              <circle cx="300" cy="240" r="11" fill="url(#nodeGradient)" opacity="0.75">
-                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="1.1s"/>
-                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="1.1s"/>
-              </circle>
-              <circle cx="300" cy="340" r="11" fill="url(#nodeGradient)" opacity="0.75">
-                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="1.6s"/>
-                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="1.6s"/>
-              </circle>
-              <circle cx="300" cy="440" r="11" fill="url(#nodeGradient)" opacity="0.75">
-                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="2.1s"/>
-                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="2.1s"/>
-              </circle>
-              <circle cx="300" cy="520" r="11" fill="url(#nodeGradient)" opacity="0.75">
-                <animate attributeName="opacity" values="0.45;0.85;0.45" dur="2.8s" repeatCount="indefinite" begin="2.6s"/>
-                <animate attributeName="r" values="11;13;11" dur="2.8s" repeatCount="indefinite" begin="2.6s"/>
-              </circle>
-            </g>
+          {/* ── Center badge ── */}
+          <div className="relative z-10 flex flex-col items-center gap-3">
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue to-blue-deep flex items-center justify-center shadow-[0_8px_32px_-8px_rgba(166,24,46,0.5)] animate-float-b">
+              {/* neural / AI icon */}
+              <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10 stroke-white">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+                <path d="M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>
+              </svg>
+            </div>
+            <div className="text-center">
+              <p className="text-[13px] font-bold text-ink tracking-wide">AI Engineer</p>
+              <p className="text-[11px] text-ink-faint">LLM · RAG · Computer Vision</p>
+            </div>
+          </div>
 
-            {/* Layer 4 - Output nodes (right) */}
-            <g className="layer-nodes" filter="url(#nodeGlow)">
-              <circle cx="420" cy="200" r="10" fill="url(#nodeGradient)" opacity="0.7">
-                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="0.9s"/>
-                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="0.9s"/>
-              </circle>
-              <circle cx="420" cy="300" r="10" fill="url(#nodeGradient)" opacity="0.7">
-                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="1.4s"/>
-                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="1.4s"/>
-              </circle>
-              <circle cx="420" cy="400" r="10" fill="url(#nodeGradient)" opacity="0.7">
-                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="1.9s"/>
-                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="1.9s"/>
-              </circle>
-              <circle cx="420" cy="480" r="10" fill="url(#nodeGradient)" opacity="0.7">
-                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite" begin="2.4s"/>
-                <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite" begin="2.4s"/>
-              </circle>
-            </g>
-
-            {/* Connections - Layer 1 to 2 */}
-            <g stroke="url(#lineGradient)" strokeWidth="0.8" opacity="0.4" filter="url(#softGlow)">
-              <line x1="90" y1="120" x2="170" y2="170">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="0s"/>
-              </line>
-              <line x1="90" y1="120" x2="170" y2="270">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="0.2s"/>
-              </line>
-              <line x1="90" y1="220" x2="170" y2="170">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="0.4s"/>
-              </line>
-              <line x1="90" y1="220" x2="170" y2="270">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="0.6s"/>
-              </line>
-              <line x1="90" y1="220" x2="170" y2="370">
-                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.4s" repeatCount="indefinite" begin="0.8s"/>
-              </line>
-              <line x1="90" y1="320" x2="170" y2="270">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="1s"/>
-              </line>
-              <line x1="90" y1="320" x2="170" y2="370">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="1.2s"/>
-              </line>
-              <line x1="90" y1="320" x2="170" y2="450">
-                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.4s" repeatCount="indefinite" begin="1.4s"/>
-              </line>
-              <line x1="90" y1="420" x2="170" y2="370">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="1.6s"/>
-              </line>
-              <line x1="90" y1="420" x2="170" y2="450">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="1.8s"/>
-              </line>
-              <line x1="90" y1="500" x2="170" y2="450">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="2s"/>
-              </line>
-            </g>
-
-            {/* Connections - Layer 2 to 3 */}
-            <g stroke="url(#lineGradient)" strokeWidth="0.8" opacity="0.4" filter="url(#softGlow)">
-              <line x1="192" y1="170" x2="288" y2="140">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="1.8s" repeatCount="indefinite" begin="0.3s"/>
-              </line>
-              <line x1="192" y1="170" x2="288" y2="240">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite" begin="0.5s"/>
-              </line>
-              <line x1="192" y1="270" x2="288" y2="140">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite" begin="0.7s"/>
-              </line>
-              <line x1="192" y1="270" x2="288" y2="240">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="1.8s" repeatCount="indefinite" begin="0.9s"/>
-              </line>
-              <line x1="192" y1="270" x2="288" y2="340">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite" begin="1.1s"/>
-              </line>
-              <line x1="192" y1="370" x2="288" y2="240">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite" begin="1.3s"/>
-              </line>
-              <line x1="192" y1="370" x2="288" y2="340">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="1.8s" repeatCount="indefinite" begin="1.5s"/>
-              </line>
-              <line x1="192" y1="370" x2="288" y2="440">
-                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.2s" repeatCount="indefinite" begin="1.7s"/>
-              </line>
-              <line x1="192" y1="450" x2="288" y2="340">
-                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.2s" repeatCount="indefinite" begin="1.9s"/>
-              </line>
-              <line x1="192" y1="450" x2="288" y2="440">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="1.8s" repeatCount="indefinite" begin="2.1s"/>
-              </line>
-              <line x1="192" y1="450" x2="288" y2="520">
-                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.2s" repeatCount="indefinite" begin="2.3s"/>
-              </line>
-            </g>
-
-            {/* Connections - Layer 3 to 4 */}
-            <g stroke="url(#lineGradient)" strokeWidth="0.8" opacity="0.4" filter="url(#softGlow)">
-              <line x1="311" y1="140" x2="410" y2="200">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="0.6s"/>
-              </line>
-              <line x1="311" y1="240" x2="410" y2="200">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="0.8s"/>
-              </line>
-              <line x1="311" y1="240" x2="410" y2="300">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="1s"/>
-              </line>
-              <line x1="311" y1="340" x2="410" y2="200">
-                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.4s" repeatCount="indefinite" begin="1.2s"/>
-              </line>
-              <line x1="311" y1="340" x2="410" y2="300">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="1.4s"/>
-              </line>
-              <line x1="311" y1="340" x2="410" y2="400">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="1.6s"/>
-              </line>
-              <line x1="311" y1="440" x2="410" y2="300">
-                <animate attributeName="strokeOpacity" values="0.1;0.3;0.1" dur="2.4s" repeatCount="indefinite" begin="1.8s"/>
-              </line>
-              <line x1="311" y1="440" x2="410" y2="400">
-                <animate attributeName="strokeOpacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite" begin="2s"/>
-              </line>
-              <line x1="311" y1="440" x2="410" y2="480">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="2.2s"/>
-              </line>
-              <line x1="311" y1="520" x2="410" y2="480">
-                <animate attributeName="strokeOpacity" values="0.1;0.4;0.1" dur="2.2s" repeatCount="indefinite" begin="2.4s"/>
-              </line>
-            </g>
-
-            {/* Central accent - larger glowing node */}
-            <circle cx="250" cy="300" r="20" fill="url(#glowGradient)" filter="url(#softGlow)" opacity="0.3">
-              <animate attributeName="r" values="18;24;18" dur="4s" repeatCount="indefinite" begin="0s"/>
-              <animate attributeName="opacity" values="0.15;0.35;0.15" dur="4s" repeatCount="indefinite" begin="0s"/>
-            </circle>
-            <circle cx="250" cy="300" r="12" fill="url(#nodeGradient)" filter="url(#nodeGlow)" opacity="0.9">
-              <animate attributeName="r" values="10;14;10" dur="3s" repeatCount="indefinite" begin="0.5s"/>
-              <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite" begin="0.5s"/>
-            </circle>
-          </svg>
         </div>
       </div>
       </div>
