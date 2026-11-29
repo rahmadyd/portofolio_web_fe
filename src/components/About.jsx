@@ -16,7 +16,7 @@ const About = () => {
               <h2 className="text-[clamp(26px,3.2vw,34px)]">
                 {t({ 
                   id: 'AI Engineer | Computer Vision & Sistem LLM/RAG', 
-                  en: 'AI Engineer | LLM/RAG Systems' 
+                  en: 'AI Engineer | Computer Vision & LLM/RAG Systems' 
                 })}
               </h2>
             </div>

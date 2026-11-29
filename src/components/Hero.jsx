@@ -15,7 +15,7 @@ const Hero = () => {
           </span>
           <h1 className="text-[clamp(36px,5vw,56px)] leading-[1.05] mb-5">
             Rahmad Hidayad,<br />
-            <span className="text-blue">{t({ id: 'AI Engineer', en: 'AI Engineer' })}</span> | {t({ id: 'Computer Vision & Sistem LLM/RAG', en: 'LLM/RAG Systems' })}
+            <span className="text-blue">{t({ id: 'AI Engineer', en: 'AI Engineer' })}</span> | {t({ id: 'Computer Vision & Sistem LLM/RAG', en: 'Computer Vision & LLM/RAG Systems' })}
           </h1>
           <p className="text-[17px] text-ink-soft max-w-[540px] mb-[30px] leading-relaxed">
             {t({ 
