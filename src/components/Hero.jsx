@@ -108,106 +108,101 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Right Column - AI / CV / LLM Floating Cards */}
-        <div className="hidden lg:flex items-center justify-center relative h-[600px] w-full select-none">
+        {/* Right Column - Terminal Code Window */}
+        <div className="hidden lg:flex items-center justify-center relative h-[600px] w-full">
 
-          {/* Soft background glow */}
-          <div className="absolute top-[10%] right-[10%] w-64 h-64 rounded-full bg-blue/5 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-[10%] left-[10%] w-56 h-56 rounded-full bg-yellow/5 blur-3xl pointer-events-none" />
+          {/* Soft glow behind terminal */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="w-[360px] h-[360px] rounded-full bg-blue/[0.06] blur-3xl" />
+          </div>
 
-          {/* ── Card 1: LLM / RAG ── */}
-          <div className="absolute top-[6%] left-[4%] w-[220px] bg-white border border-border-custom rounded-2xl shadow-custom p-4 animate-float-a">
-            <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-8 h-8 rounded-lg bg-blue/10 flex items-center justify-center shrink-0">
-                {/* brain / LLM icon */}
-                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5 stroke-blue">
-                  <path d="M9.5 2a4.5 4.5 0 0 1 4.5 4.5v.5h1a3 3 0 0 1 0 6h-1v.5a4.5 4.5 0 0 1-9 0v-7A4.5 4.5 0 0 1 9.5 2z"/>
-                  <path d="M14.5 7H16a3 3 0 0 1 0 6h-1.5"/>
-                  <path d="M9 10h.01M9 14h.01"/>
-                </svg>
+          {/* Terminal Window */}
+          <div className="relative w-[440px] rounded-2xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.4)] border border-white/[0.08]">
+
+            {/* Title bar */}
+            <div className="flex items-center gap-2 px-4 py-3 bg-[#1c1f2e] border-b border-white/[0.06]">
+              <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+              <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
+              <span className="w-3 h-3 rounded-full bg-[#28c840]" />
+              <span className="ml-3 text-[12px] text-white/35 font-mono tracking-wide">rag_pipeline.py</span>
+            </div>
+
+            {/* Code body */}
+            <div className="bg-[#0f1117] px-6 py-5 font-mono text-[12.5px] leading-[1.85]">
+
+              {/* Comment */}
+              <div className="text-[#6a737d]"># Retrieval-Augmented Generation — COVID-19</div>
+
+              {/* Imports */}
+              <div className="mt-1">
+                <span className="text-[#c792ea]">from </span>
+                <span className="text-[#e1e4e8]">langchain </span>
+                <span className="text-[#c792ea]">import </span>
+                <span className="text-[#79c0ff]">RAGChain</span>
               </div>
               <div>
-                <p className="text-[11px] font-semibold text-ink tracking-wide uppercase">LLM / RAG</p>
-                <p className="text-[10px] text-ink-faint">Language Models</p>
+                <span className="text-[#c792ea]">from </span>
+                <span className="text-[#e1e4e8]">faiss </span>
+                <span className="text-[#c792ea]">import </span>
+                <span className="text-[#79c0ff]">VectorStore</span>
               </div>
-            </div>
-            <div className="space-y-1.5">
-              {['LangChain', 'FAISS', 'Groq API', 'Mistral 7B'].map(t => (
-                <div key={t} className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue/60 shrink-0" />
-                  <span className="text-[11.5px] text-ink-soft">{t}</span>
-                </div>
-              ))}
-            </div>
-          </div>
 
-          {/* ── Card 2: Computer Vision ── */}
-          <div className="absolute top-[32%] right-[2%] w-[210px] bg-white border border-border-custom rounded-2xl shadow-custom p-4 animate-float-b">
-            <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-8 h-8 rounded-lg bg-yellow/15 flex items-center justify-center shrink-0">
-                {/* eye / CV icon */}
-                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5 stroke-yellow-deep">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                  <circle cx="12" cy="12" r="3"/>
-                </svg>
+              {/* Query */}
+              <div className="mt-3">
+                <span className="text-[#79c0ff]">query </span>
+                <span className="text-[#e1e4e8]">= </span>
+                <span className="text-[#a5d6ff]">"Apa gejala COVID-19?"</span>
               </div>
               <div>
-                <p className="text-[11px] font-semibold text-ink tracking-wide uppercase">Computer Vision</p>
-                <p className="text-[10px] text-ink-faint">Object Detection</p>
-              </div>
-            </div>
-            <div className="space-y-1.5">
-              {['YOLOv7', 'PyTorch', 'ONNX Runtime', 'OpenCV'].map(t => (
-                <div key={t} className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-yellow/80 shrink-0" />
-                  <span className="text-[11.5px] text-ink-soft">{t}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* ── Card 3: AI Stack ── */}
-          <div className="absolute bottom-[8%] left-[8%] w-[215px] bg-white border border-border-custom rounded-2xl shadow-custom p-4 animate-float-c">
-            <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-8 h-8 rounded-lg bg-blue/10 flex items-center justify-center shrink-0">
-                {/* layers / stack icon */}
-                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5 stroke-blue">
-                  <polygon points="12 2 22 8.5 12 15 2 8.5"/>
-                  <polyline points="2 15.5 12 22 22 15.5"/>
-                  <polyline points="2 12 12 18.5 22 12"/>
-                </svg>
+                <span className="text-[#79c0ff]">docs  </span>
+                <span className="text-[#e1e4e8]">= store.</span>
+                <span className="text-[#ffa657]">search</span>
+                <span className="text-[#e1e4e8]">(query, k=</span>
+                <span className="text-[#f47067]">3</span>
+                <span className="text-[#e1e4e8]">)</span>
               </div>
               <div>
-                <p className="text-[11px] font-semibold text-ink tracking-wide uppercase">AI Stack</p>
-                <p className="text-[10px] text-ink-faint">Backend & Deploy</p>
+                <span className="text-[#79c0ff]">answer</span>
+                <span className="text-[#e1e4e8]">= chain.</span>
+                <span className="text-[#ffa657]">invoke</span>
+                <span className="text-[#e1e4e8]">(docs, query)</span>
               </div>
-            </div>
-            <div className="space-y-1.5">
-              {['FastAPI', 'Python', 'Sentence Transformers', 'Ollama'].map(t => (
-                <div key={t} className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue/60 shrink-0" />
-                  <span className="text-[11.5px] text-ink-soft">{t}</span>
+
+              {/* Divider */}
+              <div className="mt-4 border-t border-white/[0.06] pt-4">
+                <div className="text-[#6a737d]"># YOLOv7 — Elderly Detection</div>
+                <div className="mt-1">
+                  <span className="text-[#79c0ff]">result</span>
+                  <span className="text-[#e1e4e8]"> = model.</span>
+                  <span className="text-[#ffa657]">detect</span>
+                  <span className="text-[#e1e4e8]">(frame)</span>
                 </div>
-              ))}
+                <div className="mt-1 text-[#6a737d]">
+                  <span className="text-[#3fb950]">✓ </span>
+                  <span>lansia  </span>
+                  <span className="text-[#f47067]">conf=0.87  </span>
+                  <span>box=[120,80,240,360]</span>
+                </div>
+                <div className="text-[#6a737d]">
+                  <span className="text-[#3fb950]">✓ </span>
+                  <span>muda    </span>
+                  <span className="text-[#f47067]">conf=0.92  </span>
+                  <span>box=[300,100,420,400]</span>
+                </div>
+              </div>
+
+              {/* Result line + cursor */}
+              <div className="mt-4 border-t border-white/[0.06] pt-3 flex items-center gap-2">
+                <span className="text-[#3fb950]">✓</span>
+                <span className="text-[#6a737d]">Retrieved in </span>
+                <span className="text-[#3fb950]">0.43s</span>
+                <span className="text-[#6a737d]"> · Inference </span>
+                <span className="text-[#3fb950]">12ms</span>
+                <span className="inline-block w-[7px] h-[14px] bg-[#79c0ff] ml-1 rounded-[1px] animate-blink" />
+              </div>
+
             </div>
           </div>
-
-          {/* ── Center badge ── */}
-          <div className="relative z-10 flex flex-col items-center gap-3">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue to-blue-deep flex items-center justify-center shadow-[0_8px_32px_-8px_rgba(166,24,46,0.5)] animate-float-b">
-              {/* neural / AI icon */}
-              <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10 stroke-white">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
-                <path d="M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>
-              </svg>
-            </div>
-            <div className="text-center">
-              <p className="text-[13px] font-bold text-ink tracking-wide">AI Engineer</p>
-              <p className="text-[11px] text-ink-faint">LLM · RAG · Computer Vision</p>
-            </div>
-          </div>
-
         </div>
       </div>
       </div>
